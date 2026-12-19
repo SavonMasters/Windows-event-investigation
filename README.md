@@ -24,14 +24,16 @@ I first started at the beginning of the logs and saw two events for “process c
 
 I secondly went to the “SAM 4656” log that was next to the process creation log. I can make a realization that the “netdom query pdc” command came back with the information that the SAM was the domain controller and once obtained access to the SAM the attacker used the SAM to go in the LSASS file and create an user.
 
+![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/4c7168d5b1a99fecfc0ea8b52133892be828fdc5/Screenshot%202026-12-01%20171855.png)
+![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/b4d320ba36c4eefd5b5f410d102bc35684c7290f/Screenshot%202026-12-01%20171701.png)
 
 I thirdly went in to “security group management 4728” and “user account management 4720” logs and saw that a user with the security ID “S-1-5-21-2721507831-1374043488-2540227515-1008” was added to a security group and that a user “3teamssixf$” was created with the same security ID. The account was created with not needing a password and as a normal account. 
 
-![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/4c7168d5b1a99fecfc0ea8b52133892be828fdc5/Screenshot%202026-12-01%20171855.png)
-![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/b4d320ba36c4eefd5b5f410d102bc35684c7290f/Screenshot%202026-12-01%20171701.png)
+![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/36757ad8d334c071bb049be0448bb6b6a2657261/Screenshot%202026-12-01%20173558.png)
+
 I fourthly went into the “user account management 4722”, “user account management 4738”, and “user account management 4722” logs and registered that the attacker enabled the account, changed that account so that it would now need a password, and then changed the account password based on their respective numbers. 
 
-![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/36757ad8d334c071bb049be0448bb6b6a2657261/Screenshot%202026-12-01%20173558.png)
+
 I fifthly went into the “security group management 4732” log and reviewed that the attacker added the account based on the security ID to the administrators group.
 
 ![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/aa86ae06e8aea563de814ee9c9418058439c10e4/Screenshot%202026-12-01%20174247.png)
