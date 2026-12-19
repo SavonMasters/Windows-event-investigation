@@ -14,17 +14,17 @@ I investigated a windows security event alert for a user being created to the sy
 
 			                                                    		Investigation
 
-![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/7ddaaa437e0505473651cd3076ea5bb3cff43280/Screenshot%202026-12-01%20165448.png)
 ![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/afe570b2bf59968a3fa3faa1f2a31a3a82393e2a/Screenshot%202026-12-01%20164621.png)
+![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/7ddaaa437e0505473651cd3076ea5bb3cff43280/Screenshot%202026-12-01%20165448.png)
 ![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/d04c1cd1d445aeaab3d73cebb34d29333bd59578/Screenshot%202026-12-01%20165647.png)
  
 I first started at the beginning of the logs and saw two events for “process creation 4688”. Inside the first process creation event the account “admmig” ran the command named “CreateHiddenAccount_upx_v0.2.exe  -u 3teamssixf -p Passw0rd” and in the second log the command was named “netdom query pdc”. By taking research online I was able to see that “CreateHiddenAcount” command is used to create a hidden account and that “netdom query pdc” was used to search for the domain controller for the computer.
 
-![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/d04c1cd1d445aeaab3d73cebb34d29333bd59578/Screenshot%202026-12-01%20165647.png)
+![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/d72c79d3de51536163894ffd7b76bedffed14948/Screenshot%202026-12-01%20170920.png)
+
 I secondly went to the “SAM 4656” log that was next to the process creation log. I can make a realization that the “netdom query pdc” command came back with the information that the SAM was the domain controller and once obtained access to the SAM the attacker used the SAM to go in the LSASS file and create an user.
 
 
-![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/d72c79d3de51536163894ffd7b76bedffed14948/Screenshot%202026-12-01%20170920.png)
 I thirdly went in to “security group management 4728” and “user account management 4720” logs and saw that a user with the security ID “S-1-5-21-2721507831-1374043488-2540227515-1008” was added to a security group and that a user “3teamssixf$” was created with the same security ID. The account was created with not needing a password and as a normal account. 
 
 ![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/4c7168d5b1a99fecfc0ea8b52133892be828fdc5/Screenshot%202026-12-01%20171855.png)
