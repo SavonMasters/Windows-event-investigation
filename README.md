@@ -4,7 +4,9 @@
 							Window’s event investigation 
 
 Title: Window’s event investigation
+
 Date: 12/01/2026
+
 Analyst: Savon Masters  
 
 							Summary 
