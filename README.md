@@ -32,7 +32,7 @@ I secondly went to the “SAM 4656” log that was next to the process creation 
 I thirdly went in to “security group management 4728” and “user account management 4720” logs and saw that a user with the security ID “S-1-5-21-2721507831-1374043488-2540227515-1008” was added to a security group and that a user “3teamssixf$” was created with the same security ID. The account was created with not needing a password and as a normal account. 
 
 
-
+![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/d72c79d3de51536163894ffd7b76bedffed14948/Screenshot%202026-12-01%20170920.png)
 I fourthly went into the “user account management 4722”, “user account management 4738”, and “user account management 4722” logs and registered that the attacker enabled the account, changed that account so that it would now need a password, and then changed the account password based on their respective numbers. 
 
 
