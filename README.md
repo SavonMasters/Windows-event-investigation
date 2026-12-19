@@ -1,4 +1,4 @@
-# Windows-endpoint-investigation
+# Window's-event-investigation
 
 		
 							Window’s event investigation 
@@ -54,13 +54,13 @@ I came up with the decision that a hidden user was created and the alert was rea
  * The account “3teamssixf$” being removed from security groups and deleted after it had been used. 
  * The SAM being deleted just having been used.
  
-				Recommendations 
+						Recommendations 
 
  * Reset the “admmig” accounts credentials so the attacker can not access the account in the future. 
  * Take a deep viewing of the system to make sure the “3teamssixf’ was removed from the security groups and was deleted. 
  * Create an alert for when administrators accounts used disreputable commands. 
 
-			Things I learned
+					Things I learned
 
  * A standard way to decide if the pieces of a windows events are part of an investigation. 
  * The collection of event codes exposing the attackers path.
