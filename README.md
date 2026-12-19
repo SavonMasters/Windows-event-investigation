@@ -42,32 +42,30 @@ I fifthly went into the “security group management 4732” log and reviewed th
 
 I sixthly went into the “SAM 4656” logs and saw that finally after the attacker took control of SAM, the attacker used it to remove the account from the security group, delete the account and delete SAM. In the logs "security group management 4733”, “security group management 4729”, “user account management 4726”, and “other object access events 4660” logs you can click through and see these events happening.
 
-
 															Conclusion 
 
 I came up with the decision that a hidden user was created and the alert was real. The attacker obtain access to the “admmig” account used the command “CreateHiddenAccount_upx_v0.2.exe  -u 3teamssixf -p Passw0rd” to create the “3teamssixf$” account and used SAM to create the account into the windows system and elevate their privileges and deleted the account once he was all completed.  
 
 															IOCS
 
-	The account “admmig” using the command “CreateHiddenAccount_upx_v0.2.exe  -u 3teamssixf -p Passw0rd”.
-	The command “netdom query pdc” being ran to separate who was the domain controller of the computer. 
-The account “3teamssixf$’ being created with the security ID “S-1-5-21-2721507831-1374043488-2540227515-1008”. 
-The account “3teamssixf$’being given elevated privileges and added to the administrators group. 
-The account “3teamssixf$” being removed from security groups and deleted after it had been used. 
-The SAM being deleted just having been used. 
+ * The account “admmig” using the command “CreateHiddenAccount_upx_v0.2.exe  -u 3teamssixf -p Passw0rd”.
+ * The command “netdom query pdc” being ran to separate who was the domain controller of the computer. 
+ * The account “3teamssixf$’ being created with the security ID “S-1-5-21-2721507831-1374043488-2540227515-1008”. 
+ * The account “3teamssixf$’being given elevated privileges and added to the administrators group. 
+ * The account “3teamssixf$” being removed from security groups and deleted after it had been used. 
+ * The SAM being deleted just having been used. 
 
+														Recommendations 
 
-					Recommendations 
+ * Reset the “admmig” accounts credentials so the attacker can not access the account in the future. 
+ * Take a deep viewing of the system to make sure the “3teamssixf’ was removed from the security groups and was deleted. 
+ * Create an alert for when administrators accounts used disreputable commands. 
 
-Reset the “admmig” accounts credentials so the attacker can not access the account in the future. 
-Take a deep viewing of the system to make sure the “3teamssixf’ was removed from the security groups and was deleted. 
-Create an alert for when administrators accounts used disreputable commands. 
+														Things I learned
 
-					Things I learned
-
- A standard way to decide if the pieces of a windows events are part of an investigation. 
-The collection of event codes exposing the attackers path.
-Going through commands that are ran and blocking the ones that can be harmful from known posts.
+ * A standard way to decide if the pieces of a windows events are part of an investigation. 
+ * The collection of event codes exposing the attackers path.
+ * Going through commands that are ran and blocking the ones that can be harmful from known posts.
 
 
 
