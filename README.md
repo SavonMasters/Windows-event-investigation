@@ -16,7 +16,7 @@ I investigated a windows security event alert for a user being created to the sy
 
 
  
-![image alt](<img width="904" height="439" alt="Screenshot 2026-12-01 164621" src="https://github.com/user-attachments/assets/7d782ace-9c92-469f-8b56-a580b798d6b5" />)
+![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/aa86ae06e8aea563de814ee9c9418058439c10e4/Screenshot%202026-12-01%20174247.png)
 
 
 I first started at the beginning of the logs and saw two events for “process creation 4688”. Inside the first process creation event the account “admmig” ran the command named “CreateHiddenAccount_upx_v0.2.exe  -u 3teamssixf -p Passw0rd” and in the second log the command was named “netdom query pdc”. By taking research online I was able to see that “CreateHiddenAcount” command is used to create a hidden account and that “netdom query pdc” was used to search for the domain controller for the computer.
