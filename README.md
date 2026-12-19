@@ -41,6 +41,7 @@ I fifthly went into the “security group management 4732” log and reviewed th
 
 
 ![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/7ddaaa437e0505473651cd3076ea5bb3cff43280/Screenshot%202026-12-01%20165448.png)
+![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/afe570b2bf59968a3fa3faa1f2a31a3a82393e2a/Screenshot%202026-12-01%20164621.png)
 I sixthly went into the “SAM 4656” logs and saw that finally after the attacker took control of SAM, the attacker used it to remove the account from the security group, delete the account and delete SAM. In the logs "security group management 4733”, “security group management 4729”, “user account management 4726”, and “other object access events 4660” logs you can click through and see these events happening.
 
 
