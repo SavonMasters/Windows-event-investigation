@@ -23,7 +23,7 @@ I investigated a windows security event alert for a user being created to the sy
 I first started at the beginning of the logs and saw two events for “process creation 4688”. Inside the first process creation event the account “admmig” ran the command named “CreateHiddenAccount_upx_v0.2.exe  -u 3teamssixf -p Passw0rd” and in the second log the command was named “netdom query pdc”. By taking research online I was able to see that “CreateHiddenAcount” command is used to create a hidden account and that “netdom query pdc” was used to search for the domain controller for the computer.
 
 
-
+![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/36757ad8d334c071bb049be0448bb6b6a2657261/Screenshot%202026-12-01%20173558.png)
 I secondly went to the “SAM 4656” log that was next to the process creation log. I can make a realization that the “netdom query pdc” command came back with the information that the SAM was the domain controller and once obtained access to the SAM the attacker used the SAM to go in the LSASS file and create an user.
 
 
