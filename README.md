@@ -29,27 +29,28 @@ I secondly went to the “SAM 4656” log that was next to the process creation 
 
 I thirdly went in to “security group management 4728” and “user account management 4720” logs and saw that a user with the security ID “S-1-5-21-2721507831-1374043488-2540227515-1008” was added to a security group and that a user “3teamssixf$” was created with the same security ID. The account was created with not needing a password and as a normal account. 
 
-![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/36757ad8d334c071bb049be0448bb6b6a2657261/Screenshot%202026-12-01%20173558.png)
+![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/becfc52270843c17624a2065b4f2f701b85c2518/Screenshot%202026-12-01%20172737.png)
 
 I fourthly went into the “user account management 4722”, “user account management 4738”, and “user account management 4722” logs and registered that the attacker enabled the account, changed that account so that it would now need a password, and then changed the account password based on their respective numbers. 
 
+![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/36757ad8d334c071bb049be0448bb6b6a2657261/Screenshot%202026-12-01%20173558.png)
 
 I fifthly went into the “security group management 4732” log and reviewed that the attacker added the account based on the security ID to the administrators group.
 
 ![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/aa86ae06e8aea563de814ee9c9418058439c10e4/Screenshot%202026-12-01%20174247.png)
-![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/2cde6b33169e83318b34b99b19fc7c6ae18f784a/Screenshot%202026-12-01%20174058.png)
 ![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/eb35afafad58668bdbf2a8d3c7b368427f520530/Screenshot%202026-12-01%20174040.png)
+
 I sixthly went into the “SAM 4656” logs and saw that finally after the attacker took control of SAM, the attacker used it to remove the account from the security group, delete the account and delete SAM. In the logs "security group management 4733”, “security group management 4729”, “user account management 4726”, and “other object access events 4660” logs you can click through and see these events happening.
 
 
-						Conclusion 
+															Conclusion 
 
 I came up with the decision that a hidden user was created and the alert was real. The attacker obtain access to the “admmig” account used the command “CreateHiddenAccount_upx_v0.2.exe  -u 3teamssixf -p Passw0rd” to create the “3teamssixf$” account and used SAM to create the account into the windows system and elevate their privileges and deleted the account once he was all completed.  
 
-						IOCS
+															IOCS
 
-The account “admmig” using the command “CreateHiddenAccount_upx_v0.2.exe  -u 3teamssixf -p Passw0rd”.
-The command “netdom query pdc” being ran to separate who was the domain controller of the computer. 
+	The account “admmig” using the command “CreateHiddenAccount_upx_v0.2.exe  -u 3teamssixf -p Passw0rd”.
+	The command “netdom query pdc” being ran to separate who was the domain controller of the computer. 
 The account “3teamssixf$’ being created with the security ID “S-1-5-21-2721507831-1374043488-2540227515-1008”. 
 The account “3teamssixf$’being given elevated privileges and added to the administrators group. 
 The account “3teamssixf$” being removed from security groups and deleted after it had been used. 
