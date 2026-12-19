@@ -36,7 +36,7 @@ I thirdly went in to “security group management 4728” and “user account ma
 I fourthly went into the “user account management 4722”, “user account management 4738”, and “user account management 4722” logs and registered that the attacker enabled the account, changed that account so that it would now need a password, and then changed the account password based on their respective numbers. 
 
 
-
+![image alt](https://github.com/SavonMasters/Windows-endpoint-investigation-/blob/d04c1cd1d445aeaab3d73cebb34d29333bd59578/Screenshot%202026-12-01%20165647.png)
 I fifthly went into the “security group management 4732” log and reviewed that the attacker added the account based on the security ID to the administrators group.
 
 
